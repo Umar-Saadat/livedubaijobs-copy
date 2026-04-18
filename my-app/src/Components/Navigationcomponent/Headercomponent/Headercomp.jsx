@@ -1,10 +1,14 @@
 import { menulist } from '../../../Utils/Homemenu'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import logo from '../../../assests/Images/dubailogo.png'
 
 const Headercomp = () => {
+
+  const navigate = useNavigate()
+
   return (
     <div className="flex h-[90px] px-[70px]">
+      
       {/* Logo */}
       <div className="w-[20%] h-full flex items-center">
         <Link to="/" className="h-[65%] flex items-center">
@@ -31,15 +35,23 @@ const Headercomp = () => {
         })}
       </div>
 
-      {/* Buttons */}
+      {/* Buttons (UNCHANGED DESIGN + ONLY FUNCTION ADDED) */}
       <div className="w-[20%] h-full flex justify-end gap-4 items-center">
-        <button className="text-[#4f46e5] font-medium px-4 py-2 cursor-pointer">
+
+        <button 
+          onClick={() => navigate('/login')}
+          className="text-[#4f46e5] font-medium px-4 py-2 cursor-pointer"
+        >
           Login
         </button>
 
-        <button className="bg-[#4f46e5] cursor-pointer text-white px-6 py-2 rounded-md hover:bg-[#4338ca] transition-all duration-300">
+        <button 
+          onClick={() => navigate('/signup')}
+          className="bg-[#4f46e5] cursor-pointer text-white px-6 py-2 rounded-md hover:bg-[#4338ca] transition-all duration-300"
+        >
           Sign Up
         </button>
+
       </div>
     </div>
   )
